@@ -81,7 +81,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [
     ./no-updater-artifacts.patch
-    ./disable-update-notice.patch
   ];
 
   VITE_API_URL = "https://api.deadlockmods.app";
@@ -99,6 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --set WEBKIT_DISABLE_DMABUF_RENDERER 1
       --set DISABLE_UPDATE_DESKTOP_DATABASE 1
       --prefix PATH : ${lib.makeBinPath [ desktop-file-utils ]}
+      --add-flags "--disable-auto-update"
     )
   '';
 
